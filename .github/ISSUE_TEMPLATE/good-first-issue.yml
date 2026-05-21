@@ -1,0 +1,54 @@
+name: Good first issue (maintainer-only)
+description: Scaffolded starter task for new contributors.
+title: "[good-first-issue] "
+labels: ["good first issue", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **For maintainers.** Use this template to file beginner-friendly tasks.
+        Every field below must be filled — beginners need crisp instructions.
+  - type: input
+    id: file
+    attributes:
+      label: File(s) involved
+      placeholder: "scripts/zg_chain_node.py"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context — why this matters
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Task — exactly what to do
+      placeholder: |
+        1. Open `scripts/X.py`
+        2. Find function `foo`
+        3. Add a parameter `bar` with default `None`
+        4. Add test in `tests/test_X.py`
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      placeholder: |
+        - [ ] Test passes
+        - [ ] `ruff check` clean
+        - [ ] PR linked to this issue
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: Estimated time
+      placeholder: "30 min"
+  - type: input
+    id: mentor
+    attributes:
+      label: Mentor (GitHub handle)
+      placeholder: "@0riginal-claw"

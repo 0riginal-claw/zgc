@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discord chat
+    url: https://discord.gg/zgc
+    about: For real-time questions, troubleshooting, and casual discussion.
+  - name: Telegram channel
+    url: https://t.me/ZGC_Chain
+    about: Announcements + community.
+  - name: GitHub Discussions
+    url: https://github.com/0riginal-claw/zgc/discussions
+    about: For open-ended questions, ideas, and longer-form posts.
