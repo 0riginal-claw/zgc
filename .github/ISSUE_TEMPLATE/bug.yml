@@ -1,0 +1,51 @@
+name: Bug report
+description: Something doesn't work as expected.
+title: "[bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. Please be as specific as possible.
+  - type: input
+    id: zgc-version
+    attributes:
+      label: ZGC version / commit
+      description: "Output of `git rev-parse HEAD` or release tag"
+      placeholder: "v0.1.0 / abc1234"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS + Python version
+      placeholder: "macOS 14.5 / Python 3.11.6"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. `python3 scripts/zg_chain_node.py serve --port 9933`
+        2. `curl http://localhost:9933/...`
+        3. Observe error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior (paste error / log)
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context (logs, screenshots, related issues)

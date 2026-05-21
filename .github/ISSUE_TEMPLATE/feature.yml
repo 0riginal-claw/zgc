@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a new capability.
+title: "[feat] "
+labels: ["feature", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what you want and *why*. Concrete use-cases beat abstract wishes.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use-case
+      placeholder: "When I try to X, I cannot Y because..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      placeholder: "Add a flag `--foo` that..."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope estimate
+      options:
+        - "S — a few lines, 1 file"
+        - "M — a few files, < 1 day"
+        - "L — multi-file refactor"
+        - "XL — needs design doc first"
+    validations:
+      required: true
+  - type: checkboxes
+    id: willing-to-help
+    attributes:
+      label: Are you willing to help?
+      options:
+        - label: I can submit a PR
+        - label: I can review a PR
+        - label: I can test on my machine

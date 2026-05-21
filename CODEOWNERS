@@ -1,0 +1,39 @@
+# CODEOWNERS — auto-assign reviewers based on path
+# Syntax: <pattern> <owner1> <owner2> ...
+# Owners must be GitHub usernames or @org/team-slugs.
+# Once the 0riginal-claw org is created and teams (`compute-providers`, `data-engineers`,
+# `strategists`, `infra`, `ops`) are spun up, replace the placeholders below with the
+# matching @0riginal-claw/<team> slug.
+
+# Default catch-all — repo maintainer must review anything not covered below
+* @0riginal-claw
+
+# Infra team — workflows, plists, packaging, releases
+/.github/workflows/   @0riginal-claw
+/.github/             @0riginal-claw
+/scripts/install*.sh  @0riginal-claw
+/scripts/release*.sh  @0riginal-claw
+
+# Strategists — backtest matrices and strategy YAMLs (placeholder paths until added)
+/strategies/          @0riginal-claw
+/backtests/           @0riginal-claw
+*.strategy.yaml       @0riginal-claw
+*.backtest.yaml       @0riginal-claw
+
+# Data engineers — training rows and feature pipelines (placeholder paths until added)
+/scripts/build_training_row.py  @0riginal-claw
+/scripts/mythos_features.py     @0riginal-claw
+/data/                          @0riginal-claw
+/features/                      @0riginal-claw
+
+# Compute providers — node operator surface (read+triage on the compute repo;
+# kept here for cross-repo lookup convenience)
+/scripts/zg_chain_node.py  @0riginal-claw
+
+# Ops — dashboards and monitoring (read+monitor)
+/state/      @0riginal-claw
+/dashboards/ @0riginal-claw
+
+# Docs
+*.md         @0riginal-claw
+/docs/       @0riginal-claw
