@@ -1,0 +1,44 @@
+# Replit configuration for ZGC validator one-click run.
+# Usage on Replit:
+#   1. Click "Use Template" on https://replit.com/@0riginal-claw/zgc
+#   2. Click Run -> registers a validator + starts node
+#   3. Earnings accumulate to ~/.zgc/keys/<addr>
+
+run = "python3 scripts/zg_chain_node.py serve --port 8080 --node-id $REPL_SLUG --peers https://seed1.zgc.run:9933,https://seed2.zgc.run:9933"
+entrypoint = "scripts/zg_chain_node.py"
+modules = ["python-3.11:v18-20231211-3c0fc6c"]
+
+[nix]
+channel = "stable-23.11"
+
+[deployment]
+deploymentTarget = "cloudrun"
+
+[interpreter]
+[interpreter.command]
+args = ["python3", "scripts/zg_chain_node.py"]
+
+[env]
+ZGC_NODE_ROLE = "replit-validator"
+
+[unitTest]
+language = "python3"
+
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix", "scripts/zg_chain_node.py"]
+
+[languages.python3]
+pattern = "**/*.py"
+syntax = "python"
+
+[languages.python3.languageServer]
+start = "pylsp"
+
+[packager]
+language = "python3"
+ignoredPackages = []
+
+[packager.features]
+enabledForHosting = false
+packageSearch = true
+guessImports = true

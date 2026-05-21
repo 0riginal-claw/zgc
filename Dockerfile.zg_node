@@ -1,0 +1,58 @@
+# Dockerfile.zg_node — Hardware-isolated ZGC validator + compute worker.
+#
+# Pattern inherited from subnet112/minotaur_subnet (Dockerfile.solver-base):
+# the container runs with --network=none by default so user-submitted work
+# units can't reach out to the network; the orchestrator pipes work in
+# via stdin / files and reads results from stdout / files only.
+#
+# This gives validators a hardware-isolated sandbox to run untrusted compute
+# from peers / agents, while the validator process itself talks to peers
+# over the host network namespace.
+#
+# Build:
+#   docker build -t zgc-node -f Dockerfile.zg_node .
+#
+# Run validator (host network for gossip):
+#   docker run --rm -it --network=host -v zgc-state:/zgc/state zgc-node \
+#     python3 scripts/zg_chain_node.py serve --port 9933 \
+#     --node-id $(hostname) --peers https://seed1.zgc.run:9933
+#
+# Run isolated compute worker (no network, sandboxed):
+#   docker run --rm --network=none -v $PWD/work:/work zgc-node \
+#     python3 /work/job.py
+#
+
+FROM python:3.11-slim-bullseye
+
+# Minimize layers; pin to stable Python + minimal base
+LABEL org.opencontainers.image.source="https://github.com/0riginal-claw/zgc"
+LABEL org.opencontainers.image.description="ZGC validator + isolated compute worker"
+LABEL org.opencontainers.image.licenses="MIT"
+
+# Non-root user (matches sandboxing best practice from minotaur pattern)
+RUN groupadd -r zgc && useradd -r -g zgc -d /home/zgc -m -s /bin/bash zgc
+
+# Minimal toolchain — no compilers, no shells beyond what Python needs
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ca-certificates \
+      tini \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /zgc
+RUN chown -R zgc:zgc /zgc && mkdir -p /zgc/state/zgc /zgc/state/zgc/keys && chown -R zgc:zgc /zgc/state
+
+# Copy chain node + spec. Keep image lean: only the runtime artefacts.
+COPY --chown=zgc:zgc scripts/zg_chain_node.py /zgc/scripts/zg_chain_node.py
+COPY --chown=zgc:zgc state/zgc/TOKEN.md /zgc/state/zgc/TOKEN.md
+
+USER zgc
+
+# Default port for HTTP gossip
+EXPOSE 9933
+
+# tini handles PID 1 + zombie reaping for the long-running validator process
+ENTRYPOINT ["/usr/bin/tini", "--"]
+
+# Default command: print help. Override with serve / register_validator etc.
+CMD ["python3", "/zgc/scripts/zg_chain_node.py", "--help"]

@@ -1,0 +1,39 @@
+{
+  "name": "ZGC Validator Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": false,
+      "installOhMyZsh": false,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "forwardPorts": [9933],
+  "portsAttributes": {
+    "9933": {
+      "label": "ZGC Validator Node",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "echo 'ZGC dev environment ready — run: python3 scripts/zg_chain_node.py serve --port 9933 --node-id $CODESPACE_NAME --peers https://seed1.zgc.run:9933'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python3",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "ZGC_NODE_ROLE": "dev-validator",
+    "ZGC_LOG_LEVEL": "INFO"
+  }
+}

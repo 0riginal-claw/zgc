@@ -1,0 +1,23 @@
+{
+  "install": "apt-get update && apt-get install -y python3 python3-pip || true",
+  "start": "python3 scripts/zg_chain_node.py serve --port 3000 --node-id $PROJECT_DOMAIN --peers https://seed1.zgc.run:9933,https://seed2.zgc.run:9933",
+  "watch": {
+    "ignore": [
+      "\\.git",
+      "state/zgc/chain\\.jsonl",
+      "state/zgc/balances\\.json",
+      "state/zgc/tx_log\\.jsonl"
+    ],
+    "install": {
+      "include": [
+        "^scripts/zg_chain_node\\.py$"
+      ]
+    },
+    "restart": {
+      "include": [
+        "^scripts/zg_chain_node\\.py$"
+      ]
+    },
+    "throttle": 1000
+  }
+}
